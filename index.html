@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOGUI — El Arte de Ser</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-dark:#08080f;
+  --bg-mid:#0f0f1a;
+  --bg-light:#1a1a28;
+  --gold:#c8a96e;
+  --gold-light:#e5c88a;
+  --cream:#f0ece4;
+  --muted:#6a6458;
+  --sage:#5a7a6a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-dark);color:var(--cream);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg-dark);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+}
+.loader-logo{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;font-weight:700;letter-spacing:0.3em;
+  color:var(--gold);opacity:0;
+}
+.loader-bar{
+  width:120px;height:1px;
+  background:rgba(200,169,110,0.2);
+  position:relative;overflow:hidden;
+}
+.loader-bar::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:var(--gold);
+  animation:loaderSlide 1.5s ease-in-out forwards;
+}
+@keyframes loaderSlide{to{left:100%}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.8rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .5s ease, padding .3s ease, border-color .5s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(8,8,15,0.96);
+  backdrop-filter:blur(20px);
+  padding:1rem 5rem;
+  border-bottom:1px solid rgba(200,169,110,0.1);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;letter-spacing:0.25em;
+  color:var(--gold);text-decoration:none;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.65rem;font-weight:400;letter-spacing:0.3em;
+  text-transform:uppercase;color:rgba(240,236,228,0.7);
+  text-decoration:none;transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  font-size:0.65rem;font-weight:400;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--bg-dark);
+  background:var(--gold);padding:.65rem 1.6rem;
+  text-decoration:none;transition:background .3s,transform .2s;
+}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* HERO */
+#hero{
+  position:relative;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{
+  position:relative;z-index:10;
+  text-align:center;padding:2rem;
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-size:.6rem;font-weight:400;letter-spacing:.6em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.8rem;opacity:0;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(5rem,15vw,13rem);
+  font-weight:700;line-height:.88;
+  letter-spacing:-.02em;color:var(--cream);
+  margin-bottom:1.5rem;opacity:0;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2vw,1.6rem);
+  font-style:italic;font-weight:300;
+  color:rgba(240,236,228,.65);
+  margin-bottom:3.5rem;opacity:0;
+  line-height:1.7;
+}
+.hero-scroll{
+  display:flex;flex-direction:column;
+  align-items:center;gap:.8rem;opacity:0;
+}
+.hero-scroll span{
+  font-size:.55rem;font-weight:400;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--muted);
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2.5s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:.3;transform:scaleY(1)}
+  50%{opacity:1;transform:scaleY(1.15)}
+}
+
+/* MANIFESTO */
+#manifesto{height:320vh;background:var(--bg-dark)}
+.manifesto-sticky{
+  position:sticky;top:0;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.manifesto-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4.5vw,5.5rem);
+  font-weight:400;line-height:1.25;
+  text-align:center;max-width:1100px;
+  padding:2rem;
+}
+.mw{display:inline;color:rgba(240,236,228,.08);transition:color .1s}
+.mw.italic{font-style:italic;color:rgba(200,169,110,.08)}
+
+/* ABOUT */
+#about{
+  padding:10rem 5rem;background:var(--bg-mid);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.about-img-wrap{position:relative;height:580px}
+.about-img-main{
+  width:100%;height:100%;
+  background:var(--bg-light);
+  border:1px solid rgba(200,169,110,.15);
+  overflow:hidden;
+}
+#aboutCanvas{width:100%;height:100%;display:block}
+.about-img-accent{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:55%;height:55%;
+  border:1px solid rgba(200,169,110,.2);
+  z-index:-1;
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2rem;margin-top:3rem;
+}
+.stat-item{
+  border-left:1px solid rgba(200,169,110,.25);
+  padding-left:1.5rem;
+}
+.stat-number{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.stat-label{
+  font-size:.6rem;font-weight:300;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);
+  margin-top:.3rem;
+}
+
+/* SECTION COMMON */
+.s-label{
+  font-size:.58rem;font-weight:400;letter-spacing:.55em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:.8rem;
+}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4.5vw,4.5rem);
+  font-weight:400;line-height:1.1;
+  margin-bottom:1.5rem;
+}
+.s-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,1.4vw,1.25rem);
+  font-weight:300;line-height:1.9;
+  color:rgba(240,236,228,.65);
+  max-width:580px;
+}
+.gold-line{
+  width:50px;height:1px;
+  background:var(--gold);margin:1.5rem 0;
+}
+
+/* DISCIPLINAS */
+#disciplinas{padding:10rem 0;background:var(--bg-dark)}
+.disc-header{padding:0 5rem;margin-bottom:5rem}
+.disc-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.disc-card{
+  position:relative;height:72vh;min-height:480px;
+  overflow:hidden;cursor:pointer;
+}
+.disc-bg{
+  position:absolute;inset:0;
+  transition:transform .7s ease;
+}
+.disc-card:nth-child(1) .disc-bg{background:linear-gradient(160deg,#1a2a3a,#0a1218)}
+.disc-card:nth-child(2) .disc-bg{background:linear-gradient(160deg,#2a1a30,#100a14)}
+.disc-card:nth-child(3) .disc-bg{background:linear-gradient(160deg,#1a2a1e,#0a1410)}
+.disc-card:nth-child(4) .disc-bg{background:linear-gradient(160deg,#2a241a,#14120a)}
+.disc-card:nth-child(5) .disc-bg{background:linear-gradient(160deg,#1a1a2a,#0a0a14)}
+.disc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,15,.95) 0%,rgba(8,8,15,.1) 60%,transparent 100%);
+}
+.disc-card:hover .disc-bg{transform:scale(1.06)}
+.disc-num{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:700;
+  color:rgba(200,169,110,.07);line-height:1;
+  transition:color .4s;
+}
+.disc-card:hover .disc-num{color:rgba(200,169,110,.14)}
+.disc-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem 1.8rem;
+  transform:translateY(62%);
+  transition:transform .55s cubic-bezier(.25,.46,.45,.94);
+}
+.disc-card:hover .disc-content{transform:translateY(0)}
+.disc-icon{
+  font-size:1.8rem;margin-bottom:.8rem;
+  opacity:.6;display:block;
+}
+.disc-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:400;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.disc-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.9rem;font-style:italic;
+  color:var(--gold);margin-bottom:.9rem;
+}
+.disc-desc{
+  font-size:.68rem;font-weight:300;
+  line-height:1.75;color:rgba(240,236,228,.6);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s ease .1s,transform .4s ease .1s;
+}
+.disc-card:hover .disc-desc{opacity:1;transform:translateY(0)}
+.disc-tag{
+  display:inline-block;margin-top:1rem;
+  font-size:.55rem;font-weight:400;letter-spacing:.3em;
+  text-transform:uppercase;padding:.35rem .9rem;
+  border:1px solid rgba(200,169,110,.3);color:var(--gold);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .35s ease .2s,transform .35s ease .2s;
+}
+.disc-card:hover .disc-tag{opacity:1;transform:translateY(0)}
+
+/* CLASES */
+#clases{padding:10rem 5rem;background:var(--bg-mid)}
+.clases-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;margin-bottom:4rem;align-items:end;
+}
+.clases-table{border-collapse:collapse;width:100%}
+.clases-table tr{
+  border-bottom:1px solid rgba(200,169,110,.08);
+  transition:background .25s;cursor:pointer;
+}
+.clases-table tr:first-child{cursor:default;border-bottom:1px solid rgba(200,169,110,.2)}
+.clases-table tr:not(:first-child):hover{background:rgba(200,169,110,.04)}
+.clases-table td,.clases-table th{
+  padding:1.3rem 1.5rem;
+  vertical-align:middle;
+  text-align:left;
+}
+.clases-table th{
+  font-size:.55rem;font-weight:400;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--muted);
+}
+.t-time{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--gold);
+  white-space:nowrap;
+}
+.t-days{
+  font-size:.58rem;font-weight:300;letter-spacing:.1em;
+  color:var(--muted);margin-top:.15rem;
+}
+.t-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--cream);
+}
+.t-dur{font-size:.6rem;color:var(--muted);margin-top:.1rem}
+.t-instr{font-size:.75rem;font-weight:300;color:rgba(240,236,228,.6)}
+.t-level{
+  display:inline-block;font-size:.55rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:.3rem .8rem;border:1px solid rgba(200,169,110,.25);
+  color:var(--gold);
+}
+.t-spots{
+  font-size:.7rem;font-weight:300;color:var(--muted);
+  text-align:right;white-space:nowrap;
+}
+.t-spots b{color:var(--cream);font-weight:400}
+
+/* TARIFAS */
+#tarifas{padding:10rem 5rem;background:var(--bg-dark)}
+.tar-header{text-align:center;margin-bottom:5rem}
+.tar-header .s-text{margin:1rem auto 0;text-align:center}
+.tar-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;max-width:1100px;margin:0 auto;
+}
+.tar-card{
+  position:relative;padding:3rem 2.5rem;
+  border:1px solid rgba(200,169,110,.12);
+  background:var(--bg-mid);
+  transition:transform .35s ease,border-color .35s;
+}
+.tar-card:hover{transform:translateY(-10px);border-color:rgba(200,169,110,.35)}
+.tar-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,var(--bg-mid) 0%,rgba(200,169,110,.06) 100%);
+}
+.tar-badge{
+  position:absolute;top:-1px;left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);color:var(--bg-dark);
+  font-size:.55rem;font-weight:500;letter-spacing:.35em;
+  text-transform:uppercase;padding:.35rem 1.4rem;
+  white-space:nowrap;
+}
+.tar-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:400;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.tar-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;font-style:italic;
+  color:var(--muted);margin-bottom:1.8rem;
+}
+.tar-price{display:flex;align-items:baseline;gap:.2rem;margin-bottom:.3rem}
+.p-cur{font-size:1rem;font-weight:300;color:var(--gold);margin-right:.1rem}
+.p-amt{
+  font-family:'Playfair Display',serif;
+  font-size:3.8rem;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.p-per{font-size:.65rem;font-weight:300;color:var(--muted)}
+.tar-div{
+  width:100%;height:1px;
+  background:rgba(200,169,110,.12);
+  margin:2rem 0;
+}
+.tar-features{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin-bottom:2.5rem}
+.tar-features li{
+  display:flex;align-items:flex-start;gap:.9rem;
+  font-size:.7rem;font-weight:300;
+  line-height:1.5;color:rgba(240,236,228,.7);
+}
+.f-check{
+  width:15px;height:15px;border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:.45rem;color:var(--gold);
+  margin-top:.05rem;
+}
+.f-no{border-color:rgba(106,100,88,.4);color:rgba(106,100,88,.6)}
+.tar-btn{
+  display:block;width:100%;text-align:center;
+  font-size:.6rem;font-weight:400;letter-spacing:.3em;
+  text-transform:uppercase;padding:.95rem;
+  text-decoration:none;transition:all .3s;
+}
+.btn-out{border:1px solid rgba(200,169,110,.35);color:var(--gold)}
+.btn-out:hover{background:rgba(200,169,110,.08)}
+.btn-solid{background:var(--gold);color:var(--bg-dark)}
+.btn-solid:hover{background:var(--gold-light)}
+
+/* TESTIMONIALS */
+#testimonios{
+  padding:10rem 5rem;background:var(--bg-mid);
+  overflow:hidden;
+}
+.test-header{margin-bottom:4rem}
+.test-track{display:flex;gap:2.5rem;padding-bottom:1rem}
+.test-card{
+  flex-shrink:0;width:400px;
+  padding:2.5rem;
+  border:1px solid rgba(200,169,110,.12);
+  background:var(--bg-dark);
+}
+.test-quote-mark{
+  font-family:'Playfair Display',serif;
+  font-size:4.5rem;color:var(--gold);
+  line-height:.4;margin-bottom:1.2rem;
+  opacity:.4;
+}
+.test-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;font-weight:300;
+  line-height:1.75;color:rgba(240,236,228,.8);
+  margin-bottom:1.8rem;
+}
+.test-author{display:flex;align-items:center;gap:1rem}
+.test-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--bg-light);
+  border:1px solid rgba(200,169,110,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--gold);flex-shrink:0;
+}
+.test-name{font-size:.72rem;font-weight:400;color:var(--cream)}
+.test-since{
+  font-size:.58rem;font-weight:300;
+  color:var(--muted);margin-top:.2rem;
+}
+
+/* CTA */
+#cta{
+  height:85vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--bg-dark);
+}
+#ctaCanvas{position:absolute;inset:0;width:100%;height:100%}
+.cta-content{position:relative;z-index:10;text-align:center;padding:2rem}
+#ctaLabel{opacity:0}
+.cta-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,8vw,8rem);
+  font-weight:400;line-height:1.05;
+  margin-bottom:1.5rem;opacity:0;
+}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-style:italic;
+  color:rgba(240,236,228,.55);
+  margin-bottom:3rem;opacity:0;
+  line-height:1.7;
+}
+#ctaBtn{
+  display:inline-block;
+  font-size:.65rem;font-weight:400;letter-spacing:.4em;
+  text-transform:uppercase;color:var(--bg-dark);
+  background:var(--gold);padding:1.1rem 3rem;
+  text-decoration:none;opacity:0;
+  transition:background .3s,transform .2s;
+}
+#ctaBtn:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  background:var(--bg-dark);
+  border-top:1px solid rgba(200,169,110,.08);
+  padding:5rem 5rem 3rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;margin-bottom:4rem;
+}
+.f-logo{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;letter-spacing:.25em;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.f-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;font-style:italic;
+  color:var(--muted);margin-bottom:2rem;
+}
+.f-social{display:flex;gap:.8rem}
+.f-social a{
+  width:38px;height:38px;
+  border:1px solid rgba(200,169,110,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.65rem;
+  text-decoration:none;transition:all .3s;
+}
+.f-social a:hover{border-color:var(--gold);color:var(--gold)}
+.f-col-title{
+  font-size:.55rem;font-weight:500;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;
+}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.f-links a{
+  font-size:.72rem;font-weight:300;
+  color:var(--muted);text-decoration:none;transition:color .3s;
+}
+.f-links a:hover{color:var(--cream)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:2rem;border-top:1px solid rgba(200,169,110,.08);
+}
+.f-copy{font-size:.6rem;font-weight:300;letter-spacing:.1em;color:var(--muted)}
+
+/* REVEAL UTILS */
+.rup{opacity:0;transform:translateY(45px)}
+.rfade{opacity:0}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.5rem 1.5rem}
+  nav.scrolled{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #about{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}
+  .about-img-wrap{height:320px}
+  .disc-grid{grid-template-columns:1fr 1fr}
+  .disc-card:last-child{grid-column:span 2}
+  .disc-content{transform:translateY(0)}
+  .disc-desc{opacity:1;transform:translateY(0)}
+  .disc-tag{opacity:1;transform:translateY(0)}
+  #clases{padding:5rem 1.5rem}
+  .clases-top{grid-template-columns:1fr}
+  .clases-table .hide-sm{display:none}
+  .tar-grid{grid-template-columns:1fr}
+  #tarifas{padding:5rem 1.5rem}
+  #disciplinas{padding:6rem 0}
+  .disc-header{padding:0 1.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  footer{padding:4rem 1.5rem 2rem}
+  #testimonios{padding:6rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">IOGUI</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">IOGUI</a>
+  <ul class="nav-links">
+    <li><a href="#disciplinas">Disciplinas</a></li>
+    <li><a href="#clases">Clases</a></li>
+    <li><a href="#tarifas">Tarifas</a></li>
+    <li><a href="#testimonios">Comunidad</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Primera clase gratis</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Estudio de Yoga &amp; Bienestar</p>
+    <h1 class="hero-title">IO<em>GUI</em></h1>
+    <p class="hero-tagline">
+      Donde el cuerpo encuentra su silencio<br>
+      y el alma, su verdadero camino.
+    </p>
+    <div class="hero-scroll">
+      <span>Descubre</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-sticky">
+    <div class="manifesto-text" id="manifestoText">
+      <span class="mw">Respira.</span>
+      <span class="mw"> Siente.</span>
+      <span class="mw"> Confía.</span>
+      <span class="mw italic"> En IOGUI</span>
+      <span class="mw"> no solo</span>
+      <span class="mw"> practicas</span>
+      <span class="mw italic"> yoga —</span>
+      <span class="mw"> descubres</span>
+      <span class="mw"> la versión</span>
+      <span class="mw italic"> más profunda</span>
+      <span class="mw"> de ti.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap rfade">
+    <div class="about-img-main">
+      <canvas id="aboutCanvas"></canvas>
+    </div>
+    <div class="about-img-accent"></div>
+  </div>
+  <div>
+    <p class="s-label rup">Nuestra Historia</p>
+    <h2 class="s-title rup">Un lugar donde<br><em style="font-style:italic;color:var(--gold)">la calma</em><br>es el destino.</h2>
+    <div class="gold-line rup"></div>
+    <p class="s-text rup">Fundado en 2018, IOGUI nació de la creencia de que el bienestar no es un lujo — es un derecho. Guiamos a cada persona en un viaje único hacia el equilibrio interior, combinando técnicas ancestrales con un enfoque moderno y profundamente humano.</p>
+    <p class="s-text rup" style="margin-top:1.2rem">Nuestros instructores certificados internacionalmente diseñan cada clase con intención, creando un espacio donde puedes soltar lo que no te sirve y abrazar lo que te hace vibrar.</p>
+    <div class="about-stats">
+      <div class="stat-item rup">
+        <div class="stat-number" data-target="2500">0</div>
+        <div class="stat-label">Estudiantes activos</div>
+      </div>
+      <div class="stat-item rup">
+        <div class="stat-number" data-target="12">0</div>
+        <div class="stat-label">Instructores cert.</div>
+      </div>
+      <div class="stat-item rup">
+        <div class="stat-number" data-target="8">0</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat-item rup">
+        <div class="stat-number" data-target="42">0</div>
+        <div class="stat-label">Clases por semana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section id="disciplinas">
+  <div class="disc-header">
+    <p class="s-label rup">Nuestras Disciplinas</p>
+    <h2 class="s-title rup">Encuentra tu<br>práctica ideal</h2>
+  </div>
+  <div class="disc-grid">
+
+    <div class="disc-card">
+      <div class="disc-bg"></div>
+      <div class="disc-overlay"></div>
+      <div class="disc-num">01</div>
+      <div class="disc-content">
+        <span class="disc-icon">☽</span>
+        <h3 class="disc-name">Hatha Yoga</h3>
+        <p class="disc-sub">La raíz de toda práctica</p>
+        <p class="disc-desc">El fundamento del yoga. Posturas precisas, respiración consciente y meditación guiada. Ideal para principiantes y quienes buscan profundizar en los fundamentos esenciales. Clases de 60–90 min con grupos reducidos.</p>
+        <span class="disc-tag">Todos los niveles</span>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-bg"></div>
+      <div class="disc-overlay"></div>
+      <div class="disc-num">02</div>
+      <div class="disc-content">
+        <span class="disc-icon">◈</span>
+        <h3 class="disc-name">Vinyasa Flow</h3>
+        <p class="disc-sub">Movimiento como meditación</p>
+        <p class="disc-desc">Secuencias dinámicas sincronizadas con la respiración. Una danza entre fuerza y fluidez que construye resistencia, flexibilidad y claridad mental. Ritmo intenso y liberador. Nivel intermedio–avanzado.</p>
+        <span class="disc-tag">Intermedio · Avanzado</span>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-bg"></div>
+      <div class="disc-overlay"></div>
+      <div class="disc-num">03</div>
+      <div class="disc-content">
+        <span class="disc-icon">◯</span>
+        <h3 class="disc-name">Yin Yoga</h3>
+        <p class="disc-sub">Profundidad en el silencio</p>
+        <p class="disc-desc">Posturas mantenidas de 3 a 7 minutos que liberan tejido conectivo profundo. Restaurador, introspectivo y poderoso. El antídoto perfecto al ritmo acelerado del mundo moderno. Todos los niveles.</p>
+        <span class="disc-tag">Todos los niveles</span>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-bg"></div>
+      <div class="disc-overlay"></div>
+      <div class="disc-num">04</div>
+      <div class="disc-content">
+        <span class="disc-icon">✦</span>
+        <h3 class="disc-name">Kundalini</h3>
+        <p class="disc-sub">Despierta tu energía interior</p>
+        <p class="disc-desc">Kriyas dinámicos, mantras, mudras y meditación profunda. Activa la energía vital dormida y transforma el sistema nervioso. Una práctica espiritual de alto impacto transformador. Experiencia previa recomendada.</p>
+        <span class="disc-tag">Intermedio</span>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-bg"></div>
+      <div class="disc-overlay"></div>
+      <div class="disc-num">05</div>
+      <div class="disc-content">
+        <span class="disc-icon">◎</span>
+        <h3 class="disc-name">Meditación</h3>
+        <p class="disc-sub">El arte de estar presente</p>
+        <p class="disc-desc">Técnicas de mindfulness, visualización guiada y pranayama para entrenar la mente hacia la calma. Reduce el estrés, mejora el sueño y cultiva una claridad interior profunda. Para todos los niveles.</p>
+        <span class="disc-tag">Todos los niveles</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLASES -->
+<section id="clases">
+  <div class="clases-top">
+    <div>
+      <p class="s-label rup">Horarios</p>
+      <h2 class="s-title rup">Clases de<br>esta semana</h2>
+    </div>
+    <p class="s-text rup">Cada clase es una invitación a regresar a ti mismo. Elige la que resuene con tu estado de hoy. Capacidad limitada para garantizar atención personalizada.</p>
+  </div>
+  <table class="clases-table">
+    <thead>
+      <tr>
+        <th>Hora</th>
+        <th>Clase</th>
+        <th class="hide-sm">Instructor</th>
+        <th class="hide-sm">Nivel</th>
+        <th class="hide-sm" style="text-align:right">Lugares</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="t-time">07:00</div><div class="t-days">Lun–Vie</div></td>
+        <td><div class="t-name">Hatha Matutino</div><div class="t-dur">60 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Sofía Valles</div></td>
+        <td class="hide-sm"><span class="t-level">Principiante</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>4</b> / 15</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">09:30</div><div class="t-days">Mar · Jue</div></td>
+        <td><div class="t-name">Vinyasa Flow</div><div class="t-dur">75 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Mateo Reyes</div></td>
+        <td class="hide-sm"><span class="t-level">Intermedio</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>10</b> / 15</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">12:00</div><div class="t-days">Lun–Sáb</div></td>
+        <td><div class="t-name">Meditación Express</div><div class="t-dur">30 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Luna Mora</div></td>
+        <td class="hide-sm"><span class="t-level">Todos</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>2</b> / 20</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">17:00</div><div class="t-days">Lun–Vie</div></td>
+        <td><div class="t-name">Yin Yoga</div><div class="t-dur">90 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Andrea Kim</div></td>
+        <td class="hide-sm"><span class="t-level">Todos</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>7</b> / 12</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">19:00</div><div class="t-days">Mié · Vie</div></td>
+        <td><div class="t-name">Kundalini</div><div class="t-dur">90 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Dharma Solís</div></td>
+        <td class="hide-sm"><span class="t-level">Intermedio</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>5</b> / 10</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">10:00</div><div class="t-days">Sábado</div></td>
+        <td><div class="t-name">Vinyasa Avanzado</div><div class="t-dur">90 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Mateo Reyes</div></td>
+        <td class="hide-sm"><span class="t-level">Avanzado</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>8</b> / 12</div></td>
+      </tr>
+      <tr>
+        <td><div class="t-time">11:00</div><div class="t-days">Domingo</div></td>
+        <td><div class="t-name">Yoga Restaurativo</div><div class="t-dur">75 min</div></td>
+        <td class="hide-sm"><div class="t-instr">Sofía Valles</div></td>
+        <td class="hide-sm"><span class="t-level">Principiante</span></td>
+        <td class="hide-sm"><div class="t-spots"><b>12</b> / 15</div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TARIFAS -->
+<section id="tarifas">
+  <div class="tar-header">
+    <p class="s-label rup">Inversión en ti</p>
+    <h2 class="s-title rup">Planes que se adaptan<br>a tu camino</h2>
+    <p class="s-text rup">Sin compromisos complicados. Solo tú, tu práctica y un espacio que te sostiene.</p>
+  </div>
+  <div class="tar-grid">
+
+    <div class="tar-card rup">
+      <h3 class="tar-name">Esencia</h3>
+      <p class="tar-sub">Para comenzar tu viaje</p>
+      <div class="tar-price">
+        <span class="p-cur">$</span>
+        <span class="p-amt">49</span>
+        <span class="p-per">&nbsp;/ mes</span>
+      </div>
+      <div class="tar-div"></div>
+      <ul class="tar-features">
+        <li><span class="f-check">✓</span> 4 clases por mes</li>
+        <li><span class="f-check">✓</span> Acceso a Hatha y Meditación</li>
+        <li><span class="f-check">✓</span> Esterilla incluida</li>
+        <li><span class="f-check">✓</span> App de seguimiento personal</li>
+        <li><span class="f-check f-no">—</span><span style="color:var(--muted)">Clases premium</span></li>
+        <li><span class="f-check f-no">—</span><span style="color:var(--muted)">Sesiones privadas</span></li>
+      </ul>
+      <a href="#cta" class="tar-btn btn-out">Comenzar</a>
+    </div>
+
+    <div class="tar-card featured rup">
+      <div class="tar-badge">Más Popular</div>
+      <h3 class="tar-name">Equilibrio</h3>
+      <p class="tar-sub">La práctica completa</p>
+      <div class="tar-price">
+        <span class="p-cur">$</span>
+        <span class="p-amt">89</span>
+        <span class="p-per">&nbsp;/ mes</span>
+      </div>
+      <div class="tar-div"></div>
+      <ul class="tar-features">
+        <li><span class="f-check">✓</span> Clases ilimitadas</li>
+        <li><span class="f-check">✓</span> Todas las disciplinas</li>
+        <li><span class="f-check">✓</span> Esterilla y props incluidos</li>
+        <li><span class="f-check">✓</span> App + contenido exclusivo</li>
+        <li><span class="f-check">✓</span> Taller mensual gratuito</li>
+        <li><span class="f-check f-no">—</span><span style="color:var(--muted)">Sesiones privadas</span></li>
+      </ul>
+      <a href="#cta" class="tar-btn btn-solid">Unirme ahora</a>
+    </div>
+
+    <div class="tar-card rup">
+      <h3 class="tar-name">Trascendencia</h3>
+      <p class="tar-sub">La experiencia premium total</p>
+      <div class="tar-price">
+        <span class="p-cur">$</span>
+        <span class="p-amt">149</span>
+        <span class="p-per">&nbsp;/ mes</span>
+      </div>
+      <div class="tar-div"></div>
+      <ul class="tar-features">
+        <li><span class="f-check">✓</span> Todo de Equilibrio</li>
+        <li><span class="f-check">✓</span> 2 sesiones privadas / mes</li>
+        <li><span class="f-check">✓</span> Guía de nutrición &amp; bienestar</li>
+        <li><span class="f-check">✓</span> Acceso anticipado a retiros</li>
+        <li><span class="f-check">✓</span> Comunidad VIP exclusiva</li>
+        <li><span class="f-check">✓</span> Consulta de bienestar mensual</li>
+      </ul>
+      <a href="#cta" class="tar-btn btn-out">Elevarme</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="test-header">
+    <p class="s-label rup">Comunidad</p>
+    <h2 class="s-title rup">Lo que dice nuestra<br>familia IOGUI</h2>
+  </div>
+  <div class="test-track" id="testTrack">
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <p class="test-quote">IOGUI transformó mi relación con mi cuerpo. Llegué buscando alivio para el estrés y encontré una comunidad que cambió mi vida por completo. Las clases de Yin Yoga son pura magia.</p>
+      <div class="test-author">
+        <div class="test-avatar">M</div>
+        <div><div class="test-name">Marcela Torres</div><div class="test-since">Miembro desde 2021</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <p class="test-quote">La instructora Sofía tiene un don especial. En cada clase siento que me guía desde adentro hacia afuera. El Vinyasa me devolvió la energía que había perdido después de años de trabajo intenso.</p>
+      <div class="test-author">
+        <div class="test-avatar">R</div>
+        <div><div class="test-name">Roberto Jiménez</div><div class="test-since">Miembro desde 2022</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <p class="test-quote">Nunca pensé que el yoga sería para mí. Llegué escéptica y con dolor crónico de espalda. Tres meses después, mi médico no podía creer la mejoría. IOGUI es mucho más que yoga.</p>
+      <div class="test-author">
+        <div class="test-avatar">A</div>
+        <div><div class="test-name">Ana Lucía Vega</div><div class="test-since">Miembro desde 2023</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <p class="test-quote">El Kundalini con Dharma es una experiencia sin palabras. Cada sesión es un viaje interior profundo. Recomiendo IOGUI con el corazón a cualquiera que busque un cambio real en su vida.</p>
+      <div class="test-author">
+        <div class="test-avatar">C</div>
+        <div><div class="test-name">Carolina Méndez</div><div class="test-since">Miembro desde 2020</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <p class="test-quote">Las meditaciones matutinas son mi ritual sagrado cada día. He ganado una claridad mental que nunca había experimentado. El equipo de IOGUI te hace sentir que eres parte de algo especial.</p>
+      <div class="test-author">
+        <div class="test-avatar">D</div>
+        <div><div class="test-name">Diego Alvarado</div><div class="test-since">Miembro desde 2022</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <canvas id="ctaCanvas"></canvas>
+  <div class="cta-content">
+    <p class="s-label" id="ctaLabel">Tu momento es ahora</p>
+    <h2 class="cta-title" id="ctaTitle">Empieza tu<br><em>práctica hoy</em></h2>
+    <p class="cta-sub" id="ctaSub">La primera clase es completamente gratuita.<br>Sin compromisos. Solo tú y tu respiración.</p>
+    <a href="#" id="ctaBtn">Reservar mi clase gratuita</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">IOGUI</div>
+      <p class="f-tagline">El arte de estar presente.</p>
+      <div class="f-social">
+        <a href="#">ig</a>
+        <a href="#">fb</a>
+        <a href="#">yt</a>
+        <a href="#">tk</a>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-title">Estudio</p>
+      <ul class="f-links">
+        <li><a href="#disciplinas">Disciplinas</a></li>
+        <li><a href="#clases">Horarios</a></li>
+        <li><a href="#tarifas">Tarifas</a></li>
+        <li><a href="#">Retiros</a></li>
+        <li><a href="#">Formación</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Comunidad</p>
+      <ul class="f-links">
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Podcast</a></li>
+        <li><a href="#">App IOGUI</a></li>
+        <li><a href="#">Galería</a></li>
+        <li><a href="#">Embajadores</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Contacto</p>
+      <ul class="f-links">
+        <li><a href="#">Calle Serenidad 42</a></li>
+        <li><a href="#">hola@iogui.com</a></li>
+        <li><a href="#">+1 (555) 123 4567</a></li>
+        <li><a href="#">Lun–Sáb: 6am–9pm</a></li>
+        <li><a href="#">Dom: 8am–2pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="f-copy">© 2024 IOGUI Studio. Todos los derechos reservados.</p>
+    <p class="f-copy">Hecho con intención y amor.</p>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── LOADER ───────────────────────────────────────────────
+const loader = document.getElementById('loader');
+const loaderLogo = loader.querySelector('.loader-logo');
+gsap.to(loaderLogo, {opacity:1, duration:.8, ease:'power2.out'});
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    gsap.to(loader, {
+      opacity:0, duration:.8, ease:'power2.in',
+      onComplete: () => { loader.style.display='none'; startHeroAnim(); }
+    });
+  }, 1400);
+});
+
+// ─── HERO CANVAS ──────────────────────────────────────────
+const heroCanvas = document.getElementById('heroCanvas');
+const hCtx = heroCanvas.getContext('2d');
+let heroParticles = [], breathePhase = 0, scrollProg = 0;
+
+function resizeHero() {
+  heroCanvas.width = window.innerWidth;
+  heroCanvas.height = window.innerHeight;
+  buildMandala();
+}
+
+function mandalaPoints(cx, cy) {
+  const pts = [{x:cx, y:cy, layer:0, angle:0, r:0}];
+  const rings = [8,16,24,32,40,48];
+  rings.forEach((count, li) => {
+    const radius = (li+1) * 58;
+    for (let i=0; i<count; i++) {
+      const angle = (i/count) * Math.PI*2;
+      pts.push({x: cx+Math.cos(angle)*radius, y: cy+Math.sin(angle)*radius,
+                layer:li+1, angle, r:radius});
+    }
+  });
+  return pts;
+}
+
+class Particle {
+  constructor(pt, idx) {
+    this.tx = pt.x; this.ty = pt.y;
+    this.layer = pt.layer; this.angle = pt.angle; this.r = pt.r;
+    this.x = Math.random()*heroCanvas.width;
+    this.y = Math.random()*heroCanvas.height;
+    this.size = Math.random()*1.6+0.4;
+    this.opacity = 0; this.speed = 0.025+Math.random()*0.02;
+    this.delay = idx*0.4; this.born = false; this.age = 0;
+    this.scatterAngle = Math.random()*Math.PI*2;
+  }
+  update(breathe, scatter) {
+    this.age++;
+    if(this.age < this.delay) return;
+    this.born = true;
+    const bOff = breathe * this.layer * 4;
+    const bx = this.tx + Math.cos(this.angle)*bOff;
+    const by = this.ty + Math.sin(this.angle)*bOff;
+    const sx = bx + Math.cos(this.scatterAngle)*scatter*400;
+    const sy = by + Math.sin(this.scatterAngle)*scatter*400;
+    this.x += (sx-this.x)*this.speed;
+    this.y += (sy-this.y)*this.speed;
+    this.opacity = Math.min(Math.max(0, (1-scatter*1.2)), this.opacity+0.015);
+  }
+  draw(breathe) {
+    if(!this.born || this.opacity<=0.01) return;
+    const pulse = 1+breathe*0.35;
+    const a = this.opacity*(0.35+breathe*0.45);
+    const g = hCtx.createRadialGradient(this.x,this.y,0, this.x,this.y, this.size*5*pulse);
+    g.addColorStop(0,`rgba(200,169,110,${a})`);
+    g.addColorStop(1,'rgba(200,169,110,0)');
+    hCtx.beginPath();
+    hCtx.arc(this.x,this.y, this.size*5*pulse, 0, Math.PI*2);
+    hCtx.fillStyle = g; hCtx.fill();
+    hCtx.beginPath();
+    hCtx.arc(this.x,this.y, this.size*pulse, 0, Math.PI*2);
+    hCtx.fillStyle = `rgba(229,200,138,${a})`;
+    hCtx.fill();
+  }
+}
+
+function buildMandala() {
+  heroParticles = [];
+  const pts = mandalaPoints(heroCanvas.width/2, heroCanvas.height/2);
+  pts.forEach((pt,i) => heroParticles.push(new Particle(pt,i)));
+}
+
+function drawHeroFrame() {
+  breathePhase += 0.012;
+  const breathe = Math.sin(breathePhase)*0.5+0.5;
+  hCtx.clearRect(0,0,heroCanvas.width,heroCanvas.height);
+
+  // ambient glow
+  const bg = hCtx.createRadialGradient(
+    heroCanvas.width/2, heroCanvas.height/2, 0,
+    heroCanvas.width/2, heroCanvas.height/2, heroCanvas.width*0.55
+  );
+  bg.addColorStop(0,`rgba(40,20,5,${0.25+breathe*0.1})`);
+  bg.addColorStop(1,'rgba(0,0,0,0)');
+  hCtx.fillStyle = bg;
+  hCtx.fillRect(0,0,heroCanvas.width,heroCanvas.height);
+
+  // particle connections (near rings only)
+  if(scrollProg < 0.25) {
+    const fade = 1-scrollProg*4;
+    for(let i=0;i<heroParticles.length;i++){
+      const a = heroParticles[i];
+      if(!a.born) continue;
+      for(let j=i+1;j<heroParticles.length;j++){
+        const b = heroParticles[j];
+        if(!b.born) continue;
+        const dx=a.x-b.x, dy=a.y-b.y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<75){
+          hCtx.beginPath();
+          hCtx.moveTo(a.x,a.y); hCtx.lineTo(b.x,b.y);
+          hCtx.strokeStyle=`rgba(200,169,110,${(1-d/75)*0.07*fade})`;
+          hCtx.lineWidth=.5; hCtx.stroke();
+        }
+      }
+    }
+  }
+
+  heroParticles.forEach(p => { p.update(breathe, scrollProg); p.draw(breathe); });
+  requestAnimationFrame(drawHeroFrame);
+}
+
+function startHeroAnim() {
+  drawHeroFrame();
+  gsap.timeline({delay:.2})
+    .to('.hero-eyebrow',{opacity:1,y:0,duration:1.2,ease:'power3.out'})
+    .to('.hero-title',{opacity:1,y:0,duration:1.4,ease:'power3.out'},'-=.8')
+    .to('.hero-tagline',{opacity:1,y:0,duration:1.2,ease:'power3.out'},'-=.9')
+    .to('.hero-scroll',{opacity:1,duration:1,ease:'power2.out'},'-=.5');
+}
+
+ScrollTrigger.create({
+  trigger:'#hero', start:'top top', end:'bottom top',
+  onUpdate(self) {
+    scrollProg = self.progress;
+    gsap.set('.hero-content',{
+      y: self.progress*80,
+      opacity: Math.max(0, 1-self.progress*2)
+    });
+  }
+});
+
+// ─── MANIFESTO ────────────────────────────────────────────
+const mWords = document.querySelectorAll('.mw');
+ScrollTrigger.create({
+  trigger:'#manifesto', start:'top top', end:'bottom top',
+  onUpdate(self) {
+    const p = self.progress;
+    mWords.forEach((w,i) => {
+      const t = (p-(i/mWords.length)*0.65)/0.35;
+      const alpha = Math.min(1, Math.max(0.08, t));
+      const isGold = w.classList.contains('italic');
+      w.style.color = isGold
+        ? `rgba(200,169,110,${alpha})`
+        : `rgba(240,236,228,${alpha})`;
+    });
+  }
+});
+
+// ─── ABOUT CANVAS ─────────────────────────────────────────
+const aboutCanvas = document.getElementById('aboutCanvas');
+const aCtx = aboutCanvas.getContext('2d');
+let aPhase = 0;
+
+function resizeAbout() {
+  const p = aboutCanvas.parentElement;
+  aboutCanvas.width = p.clientWidth;
+  aboutCanvas.height = p.clientHeight;
+}
+
+function drawAbout() {
+  aPhase += 0.007;
+  const w=aboutCanvas.width, h=aboutCanvas.height;
+  const cx=w/2, cy=h/2, maxR=Math.min(w,h)*0.38;
+  aCtx.clearRect(0,0,w,h);
+
+  aCtx.fillStyle='#0f0f1a';
+  aCtx.fillRect(0,0,w,h);
+
+  // Concentric rings
+  for(let r=1;r<=6;r++){
+    const rr=maxR*(r/6);
+    const a=0.02+(Math.sin(aPhase+r*0.8)*0.5+0.5)*0.06;
+    aCtx.strokeStyle=`rgba(200,169,110,${a})`;
+    aCtx.lineWidth=r===6?1.5:0.8;
+    aCtx.beginPath(); aCtx.arc(cx,cy,rr,0,Math.PI*2); aCtx.stroke();
+  }
+
+  // Enso outer
+  aCtx.save();
+  aCtx.translate(cx,cy); aCtx.rotate(-Math.PI/2+aPhase*0.05);
+  aCtx.strokeStyle='rgba(200,169,110,0.55)';
+  aCtx.lineWidth=1.5;
+  aCtx.beginPath(); aCtx.arc(0,0,maxR,0,Math.PI*2*0.96); aCtx.stroke();
+  aCtx.restore();
+
+  // Orbital dots
+  for(let i=0;i<24;i++){
+    const t=(i/24)*Math.PI*2;
+    const orb=maxR*0.55*(0.6+0.4*Math.sin(t*4+aPhase));
+    const x=cx+Math.cos(t+aPhase*0.4)*orb;
+    const y=cy+Math.sin(t+aPhase*0.4)*orb;
+    const al=0.15+Math.sin(t*2+aPhase)*0.1;
+    aCtx.beginPath(); aCtx.arc(x,y,1.2,0,Math.PI*2);
+    aCtx.fillStyle=`rgba(200,169,110,${al})`; aCtx.fill();
+  }
+
+  // Center mandala spokes
+  aCtx.save(); aCtx.translate(cx,cy);
+  const sr=18+Math.sin(aPhase)*3;
+  for(let i=0;i<12;i++){
+    const a=(i/12)*Math.PI*2;
+    aCtx.strokeStyle='rgba(200,169,110,0.25)';
+    aCtx.lineWidth=.7;
+    aCtx.beginPath(); aCtx.moveTo(0,0);
+    aCtx.lineTo(Math.cos(a)*sr,Math.sin(a)*sr); aCtx.stroke();
+  }
+  aCtx.strokeStyle='rgba(200,169,110,0.4)';
+  aCtx.beginPath(); aCtx.arc(0,0,sr*0.45,0,Math.PI*2); aCtx.stroke();
+  aCtx.restore();
+
+  requestAnimationFrame(drawAbout);
+}
+
+// ─── CTA CANVAS ───────────────────────────────────────────
+const ctaCanvas = document.getElementById('ctaCanvas');
+const cCtx = ctaCanvas.getContext('2d');
+let ctaParts=[], cPhase=0;
+
+function resizeCta(){
+  ctaCanvas.width=ctaCanvas.parentElement.offsetWidth;
+  ctaCanvas.height=ctaCanvas.parentElement.offsetHeight;
+  spawnCtaParts();
+}
+
+class CtaPart {
+  constructor(){this.reset()}
+  reset(){
+    const w=ctaCanvas.width, h=ctaCanvas.height;
+    this.x=Math.random()*w; this.y=h+10;
+    this.vy=-(0.4+Math.random()*0.8);
+    this.vx=(Math.random()-.5)*0.4;
+    this.sz=Math.random()*2+.5;
+    this.op=0; this.mop=.15+Math.random()*.25;
+    this.life=0; this.mlife=220+Math.random()*180;
+  }
+  update(){
+    this.life++; this.x+=this.vx; this.y+=this.vy;
+    if(this.life<40) this.op=(this.life/40)*this.mop;
+    else if(this.life>this.mlife-40) this.op=((this.mlife-this.life)/40)*this.mop;
+    else this.op=this.mop;
+    if(this.life>=this.mlife||this.y<-10) this.reset();
+  }
+  draw(){
+    cCtx.beginPath(); cCtx.arc(this.x,this.y,this.sz,0,Math.PI*2);
+    cCtx.fillStyle=`rgba(200,169,110,${this.op})`; cCtx.fill();
+  }
+}
+
+function spawnCtaParts(){
+  ctaParts=[];
+  for(let i=0;i<60;i++){
+    const p=new CtaPart(); p.life=Math.random()*p.mlife; ctaParts.push(p);
+  }
+}
+
+function drawCta(){
+  cPhase+=.01;
+  const w=ctaCanvas.width, h=ctaCanvas.height;
+  cCtx.clearRect(0,0,w,h);
+  const g=cCtx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.5);
+  g.addColorStop(0,'rgba(35,18,5,.55)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  cCtx.fillStyle=g; cCtx.fillRect(0,0,w,h);
+  ctaParts.forEach(p=>{ p.update(); p.draw(); });
+  requestAnimationFrame(drawCta);
+}
+
+// ─── GSAP SCROLL ANIMATIONS ───────────────────────────────
+gsap.utils.toArray('.rup').forEach(el=>{
+  gsap.fromTo(el,{y:45,opacity:0},{
+    y:0,opacity:1,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}
+  });
+});
+gsap.utils.toArray('.rfade').forEach(el=>{
+  gsap.fromTo(el,{opacity:0},{
+    opacity:1,duration:1.5,ease:'power2.out',
+    scrollTrigger:{trigger:el,start:'top 80%',toggleActions:'play none none reverse'}
+  });
+});
+
+// Stats counters
+document.querySelectorAll('.stat-number').forEach(el=>{
+  const target=parseInt(el.dataset.target);
+  ScrollTrigger.create({
+    trigger:el, start:'top 85%',
+    onEnter(){
+      gsap.to({v:0},{v:target,duration:2,ease:'power2.out',
+        onUpdate(){el.textContent=Math.round(this.targets()[0].v).toLocaleString()}
+      });
+    }
+  });
+});
+
+// Disciplinas stagger
+gsap.fromTo('.disc-card',{opacity:0,y:60},{
+  opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1,
+  scrollTrigger:{trigger:'.disc-grid',start:'top 75%',toggleActions:'play none none reverse'}
+});
+
+// Table rows
+gsap.fromTo('.clases-table tbody tr',{opacity:0,x:-25},{
+  opacity:1,x:0,duration:.6,ease:'power2.out',stagger:.07,
+  scrollTrigger:{trigger:'.clases-table',start:'top 80%',toggleActions:'play none none reverse'}
+});
+
+// Pricing cards
+gsap.fromTo('.tar-card',{opacity:0,y:40},{
+  opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.15,
+  scrollTrigger:{trigger:'.tar-grid',start:'top 80%',toggleActions:'play none none reverse'}
+});
+
+// Testimonials horizontal scroll
+const track = document.getElementById('testTrack');
+gsap.to(track,{
+  x:()=>-(track.scrollWidth - window.innerWidth + 160),
+  ease:'none',
+  scrollTrigger:{
+    trigger:'#testimonios', start:'top top',
+    end:()=>`+=${track.scrollWidth+200}`,
+    pin:true, scrub:1, anticipatePin:1
+  }
+});
+
+// CTA entrance
+ScrollTrigger.create({
+  trigger:'#cta', start:'top 65%',
+  onEnter(){
+    gsap.timeline()
+      .to('#ctaLabel',{opacity:1,y:0,duration:.7,ease:'power3.out'})
+      .to('#ctaTitle',{opacity:1,y:0,duration:1,ease:'power3.out'},'-=.4')
+      .to('#ctaSub',{opacity:1,duration:.8,ease:'power2.out'},'-=.5')
+      .to('#ctaBtn',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.4');
+  }
+});
+
+// Initial hidden states for CTA
+gsap.set(['#ctaTitle','#ctaBtn'],{y:25});
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>50);
+},{passive:true});
+
+// ─── INIT ─────────────────────────────────────────────────
+resizeHero();
+resizeAbout(); drawAbout();
+resizeCta(); drawCta();
+
+window.addEventListener('resize',()=>{
+  resizeHero(); resizeAbout(); resizeCta();
+},{passive:true});
+</script>
+</body>
+</html>
